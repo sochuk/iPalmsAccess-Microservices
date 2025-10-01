@@ -1,0 +1,110 @@
+﻿{
+   "CodeGenerationMode": 4,
+   "ContextClassName": "AMContext",
+   "ContextNamespace": null,
+   "FilterSchemas": false,
+   "IncludeConnectionString": false,
+   "ModelNamespace": null,
+   "OutputContextPath": "Context",
+   "OutputPath": "Models",
+   "PreserveCasingWithRegex": true,
+   "ProjectRootNamespace": "iPalmsAccess.Entity.AM",
+   "Schemas": null,
+   "SelectedHandlebarsLanguage": 0,
+   "SelectedToBeGenerated": 0,
+   "T4TemplatePath": null,
+   "Tables": [
+      {
+         "Name": "[dbo].[AMOBJECT]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[AMOBJECTTYPE]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[AMPROPERTY]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[AMRELATION]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[AMRELATIONTYPE]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[AMUSER]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[AMUSERDEVICE]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[AMUSERLOCATION]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[WebSession]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[VAMPERMISSIONALL]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[VAMPERMISSIONALLVALID]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[VAMPROPERTY]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[VAMPROPERTYVALID]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[VAMRELATION]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[VAMRELATIONMEMBERSHIP]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[VAMRELATIONORGANIZATIONVALID]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[VAMUSER]",
+         "ObjectType": 3
+      }
+   ],
+   "UiHint": null,
+   "UncountableWords": null,
+   "UseAsyncStoredProcedureCalls": true,
+   "UseBoolPropertiesWithoutDefaultSql": false,
+   "UseDatabaseNames": true,
+   "UseDateOnlyTimeOnly": false,
+   "UseDbContextSplitting": true,
+   "UseDecimalDataAnnotationForSprocResult": true,
+   "UseFluentApiOnly": true,
+   "UseHandleBars": false,
+   "UseHierarchyId": false,
+   "UseInflector": false,
+   "UseLegacyPluralizer": false,
+   "UseManyToManyEntity": false,
+   "UseNoDefaultConstructor": false,
+   "UseNoNavigations": false,
+   "UseNoObjectFilter": false,
+   "UseNodaTime": false,
+   "UseNullableReferences": false,
+   "UsePrefixNavigationNaming": false,
+   "UseSchemaFolders": false,
+   "UseSchemaNamespaces": false,
+   "UseSpatial": false,
+   "UseT4": false
+}

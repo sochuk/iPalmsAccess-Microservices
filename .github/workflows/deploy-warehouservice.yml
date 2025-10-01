@@ -1,0 +1,448 @@
+name: Deploy Warehouse Blue/Green
+
+on:
+  push:
+    branches: [Production, Development]
+    paths: [iPalmsAccess.WarehouseService/**]
+  workflow_dispatch:
+
+jobs:
+  deploy-warehouseservice-dev:
+    if: github.ref_name == 'Development'
+    runs-on: [self-hosted, Windows, x64, Development]
+    
+    defaults:
+      run:
+        working-directory: ./iPalmsAccess.WarehouseService
+        shell: powershell
+
+    env:
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+      DB_PASSWORD_DEV: ${{ secrets.DB_PASSWORD_DEV }}
+      JWT_SECRET_KEY: ${{ secrets.JWT_SECRET_KEY }}
+      JWT_SECRET_KEY_DEV: ${{ secrets.JWT_SECRET_KEY_DEV }}
+      ENCRYPTION_KEY: ${{ secrets.ENCRYPTION_KEY || 'am321pwd' }}
+      ENCRYPTION_KEY_DEV: ${{ secrets.ENCRYPTION_KEY_DEV || 'am321pwd' }}
+      ASPNETCORE_ENVIRONMENT: ${{ github.ref_name == 'refs/heads/main' && 'Production' || 'Development' }}
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Verify .NET SDK
+        run: |
+          Write-Host "Verifying .NET SDK..." -ForegroundColor Yellow
+          
+          # Check for .NET 8.0 SDK (required for this project)
+          try {
+            $version = & dotnet --version
+            Write-Host ".NET SDK Version: $version" -ForegroundColor Green
+            
+            # Check if version is 8.x or higher
+            $versionNumber = [Version]::Parse($version)
+            if ($versionNumber.Major -lt 8) {
+              Write-Warning ".NET 8.0 or higher is required. Current version: $version"
+              Write-Host "Please install .NET 8.0 SDK" -ForegroundColor Yellow
+              exit 1
+            }
+            
+            # Verify dotnet works
+            & dotnet --info
+            Write-Host "✅ .NET SDK verification completed successfully" -ForegroundColor Green
+            
+          } catch {
+            Write-Error ".NET SDK not found or not working properly: $_"
+            Write-Host "Please install .NET 8.0 SDK from: https://dotnet.microsoft.com/download/dotnet/8.0" -ForegroundColor Yellow
+            exit 1
+          }
+
+      - name: Build and Publish
+        run: |
+          Write-Host "Building and publishing Warehouse..." -ForegroundColor Yellow
+          
+          # Clean previous builds
+          if (Test-Path ".\_publish") {
+            Remove-Item ".\_publish" -Recurse -Force
+            Write-Host "Cleaned previous publish directory" -ForegroundColor Gray
+          }
+          
+          # Restore dependencies
+          Write-Host "Restoring dependencies..." -ForegroundColor Cyan
+          dotnet restore --verbosity minimal
+          if ($LASTEXITCODE -ne 0) {
+            Write-Error "dotnet restore failed with exit code $LASTEXITCODE"
+            exit 1
+          }
+          
+          # Build project
+          Write-Host "Building project..." -ForegroundColor Cyan
+          dotnet build --configuration Release --no-restore --verbosity minimal
+          if ($LASTEXITCODE -ne 0) {
+            Write-Error "dotnet build failed with exit code $LASTEXITCODE"
+            exit 1
+          }
+          
+          # Publish project
+          Write-Host "Publishing project..." -ForegroundColor Cyan
+          dotnet publish -c Release -o ./_publish --no-build --verbosity minimal
+          if ($LASTEXITCODE -ne 0) {
+            Write-Error "dotnet publish failed with exit code $LASTEXITCODE"
+            exit 1
+          }
+          
+          # Verify publish output
+          $publishedFiles = Get-ChildItem ".\_publish" -File
+          Write-Host "✅ Published $($publishedFiles.Count) files to _publish directory" -ForegroundColor Green
+          
+          # Check for main DLL
+          $mainDll = ".\_publish\iPalmsAccess.WarehouseService.dll"
+          if (Test-Path $mainDll) {
+            Write-Host "✅ Main DLL found: iPalmsAccess.WarehouseService.dll" -ForegroundColor Green
+          } else {
+            Write-Error "Main DLL not found: $mainDll"
+            Get-ChildItem ".\_publish" -File | ForEach-Object { Write-Host "  Found: $($_.Name)" }
+            exit 1
+          }
+
+      - name: Deploy Blue/Green
+        run: |
+          Write-Host "Starting Warehouse Blue/Green Deployment" -ForegroundColor Cyan
+          
+          # Verify deploy script exists
+          if (-not (Test-Path ".\deploy.ps1")) {
+            Write-Error "Deploy script not found at .\deploy.ps1"
+            exit 1
+          }
+          
+          # Verify publish directory exists
+          if (-not (Test-Path ".\_publish")) {
+            Write-Error "Publish directory not found at .\_publish"
+            exit 1
+          }
+          
+          # Check if publish directory has files
+          $publishFiles = Get-ChildItem ".\_publish" -File
+          if ($publishFiles.Count -eq 0) {
+            Write-Error "Publish directory is empty"
+            exit 1
+          }
+          
+          Write-Host "Found $($publishFiles.Count) files in publish directory" -ForegroundColor Green
+          
+          try {
+            .\deploy.ps1 -SourcePath ".\_publish"
+            Write-Host "✅ Deployment completed successfully" -ForegroundColor Green
+          } catch {
+            Write-Error "Deployment failed: $_"
+            Write-Host "Deploy script error details: $($_.Exception.Message)" -ForegroundColor Red
+            exit 1
+          }
+        id: deploy
+
+      - name: Switch Traffic
+        run: |
+          Write-Host "Switching traffic to inactive service..." -ForegroundColor Cyan
+          # Get the inactive service from deploy output
+          $inactiveService = $env:INACTIVE_SERVICE
+          if (-not $inactiveService) {
+            Write-Host "INACTIVE_SERVICE not set, determining from running services..." -ForegroundColor Yellow
+            $blueService = Get-Service -Name "iPalmsAccess.WarehouseService.Blue" -ErrorAction SilentlyContinue
+            $greenService = Get-Service -Name "iPalmsAccess.WarehouseService.Green" -ErrorAction SilentlyContinue
+            
+            if ($blueService -and $blueService.Status -eq "Running") {
+              $inactiveService = "Green"
+            } elseif ($greenService -and $greenService.Status -eq "Running") {
+              $inactiveService = "Blue"
+            } else {
+              $inactiveService = "Blue"  # Default fallback
+            }
+          }
+          
+          Write-Host "Switching traffic to: $inactiveService" -ForegroundColor Cyan
+          .\switch.ps1 -TargetService $inactiveService
+
+      - name: Health Check
+        run: |
+          Write-Host "Final health check through proxy" -ForegroundColor Yellow
+          
+          # Check through proxy port 5900
+          $proxyUrl = "http://localhost:5900"
+          $proxyHealthUrl = "$proxyUrl/api/warehouse/health"
+          $proxyReadinessUrl = "$proxyUrl/api/warehouse/health/readiness"
+          $proxyDetailedUrl = "$proxyUrl/api/warehouse/health/detailed"
+          
+          $healthPassed = $false
+          for ($i = 1; $i -le 8; $i++) {
+            try {
+              Write-Host "  Final health check attempt $i/8..." -ForegroundColor Cyan
+              
+              # Check readiness through proxy
+              try {
+                $readinessResponse = Invoke-WebRequest -Uri $proxyReadinessUrl -UseBasicParsing -TimeoutSec 5
+                if ($readinessResponse.StatusCode -eq 200) {
+                  $healthData = $readinessResponse.Content | ConvertFrom-Json
+                  Write-Host "Proxy readiness check passed - Status: $($healthData.Status)" -ForegroundColor Green
+                } else {
+                  Write-Host "Proxy readiness returned: $($readinessResponse.StatusCode)" -ForegroundColor Yellow
+                }
+              } catch {
+                Write-Host "Proxy readiness check failed: $_" -ForegroundColor Yellow
+              }
+              
+              # Check main health through proxy
+              $healthResponse = Invoke-WebRequest -Uri $proxyHealthUrl -UseBasicParsing -TimeoutSec 5
+              if ($healthResponse.StatusCode -eq 200) {
+                $healthData = $healthResponse.Content | ConvertFrom-Json
+                Write-Host "Proxy health check passed - Status: $($healthData.Status)" -ForegroundColor Green
+                $healthPassed = $true
+                break
+              }
+            } catch {
+              Write-Host "  Attempt $i failed: $_" -ForegroundColor Red
+            }
+            Start-Sleep -Seconds 3
+          }
+          
+          if (-not $healthPassed) {
+            Write-Error "Warehouse proxy health check failed"
+          }
+          
+          # Get detailed health info
+          try {
+            $detailedResponse = Invoke-WebRequest -Uri $proxyDetailedUrl -UseBasicParsing -TimeoutSec 5
+            $detailedData = $detailedResponse.Content | ConvertFrom-Json
+            Write-Host "Service Details:" -ForegroundColor Cyan
+            Write-Host "  Version: $($detailedData.Version)" -ForegroundColor White
+            Write-Host "  Environment: $($detailedData.Environment)" -ForegroundColor White
+            Write-Host "  Uptime: $($detailedData.Process.Uptime)" -ForegroundColor White
+            Write-Host "  Process ID: $($detailedData.ProcessId)" -ForegroundColor White
+          } catch {
+            Write-Host "Could not get detailed health info" -ForegroundColor Yellow
+          }
+
+      - name: Deployment Summary
+        run: |
+          Write-Host "Warehouse Blue/Green Deployment Completed!" -ForegroundColor Green
+          Write-Host "New active service: $env:INACTIVE_SERVICE" -ForegroundColor Green
+          Write-Host "Warehouse available at: http://localhost:5900" -ForegroundColor Green
+          Write-Host "Zero downtime deployment successful!" -ForegroundColor Green
+
+  deploy-warehouseservice-prod:
+    if: github.ref_name == 'Production'
+    runs-on: [self-hosted, Windows, x64, Production]
+    
+    defaults:
+      run:
+        working-directory: ./iPalmsAccess.WarehouseService
+        shell: powershell
+
+    env:
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+      DB_PASSWORD_DEV: ${{ secrets.DB_PASSWORD_DEV }}
+      JWT_SECRET_KEY: ${{ secrets.JWT_SECRET_KEY }}
+      JWT_SECRET_KEY_DEV: ${{ secrets.JWT_SECRET_KEY_DEV }}
+      ENCRYPTION_KEY: ${{ secrets.ENCRYPTION_KEY || 'am321pwd' }}
+      ENCRYPTION_KEY_DEV: ${{ secrets.ENCRYPTION_KEY_DEV || 'am321pwd' }}
+      ASPNETCORE_ENVIRONMENT: ${{ github.ref_name == 'refs/heads/main' && 'Production' || 'Development' }}
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Verify .NET SDK
+        run: |
+          Write-Host "Verifying .NET SDK..." -ForegroundColor Yellow
+          
+          # Check for .NET 8.0 SDK (required for this project)
+          try {
+            $version = & dotnet --version
+            Write-Host ".NET SDK Version: $version" -ForegroundColor Green
+            
+            # Check if version is 8.x or higher
+            $versionNumber = [Version]::Parse($version)
+            if ($versionNumber.Major -lt 8) {
+              Write-Warning ".NET 8.0 or higher is required. Current version: $version"
+              Write-Host "Please install .NET 8.0 SDK" -ForegroundColor Yellow
+              exit 1
+            }
+            
+            # Verify dotnet works
+            & dotnet --info
+            Write-Host "✅ .NET SDK verification completed successfully" -ForegroundColor Green
+            
+          } catch {
+            Write-Error ".NET SDK not found or not working properly: $_"
+            Write-Host "Please install .NET 8.0 SDK from: https://dotnet.microsoft.com/download/dotnet/8.0" -ForegroundColor Yellow
+            exit 1
+          }
+
+      - name: Build and Publish
+        run: |
+          Write-Host "Building and publishing Warehouse..." -ForegroundColor Yellow
+          
+          # Clean previous builds
+          if (Test-Path ".\_publish") {
+            Remove-Item ".\_publish" -Recurse -Force
+            Write-Host "Cleaned previous publish directory" -ForegroundColor Gray
+          }
+          
+          # Restore dependencies
+          Write-Host "Restoring dependencies..." -ForegroundColor Cyan
+          dotnet restore --verbosity minimal
+          if ($LASTEXITCODE -ne 0) {
+            Write-Error "dotnet restore failed with exit code $LASTEXITCODE"
+            exit 1
+          }
+          
+          # Build project
+          Write-Host "Building project..." -ForegroundColor Cyan
+          dotnet build --configuration Release --no-restore --verbosity minimal
+          if ($LASTEXITCODE -ne 0) {
+            Write-Error "dotnet build failed with exit code $LASTEXITCODE"
+            exit 1
+          }
+          
+          # Publish project
+          Write-Host "Publishing project..." -ForegroundColor Cyan
+          dotnet publish -c Release -o ./_publish --no-build --verbosity minimal
+          if ($LASTEXITCODE -ne 0) {
+            Write-Error "dotnet publish failed with exit code $LASTEXITCODE"
+            exit 1
+          }
+          
+          # Verify publish output
+          $publishedFiles = Get-ChildItem ".\_publish" -File
+          Write-Host "✅ Published $($publishedFiles.Count) files to _publish directory" -ForegroundColor Green
+          
+          # Check for main DLL
+          $mainDll = ".\_publish\iPalmsAccess.WarehouseService.dll"
+          if (Test-Path $mainDll) {
+            Write-Host "✅ Main DLL found: iPalmsAccess.WarehouseService.dll" -ForegroundColor Green
+          } else {
+            Write-Error "Main DLL not found: $mainDll"
+            Get-ChildItem ".\_publish" -File | ForEach-Object { Write-Host "  Found: $($_.Name)" }
+            exit 1
+          }
+
+      - name: Deploy Blue/Green
+        run: |
+          Write-Host "Starting Warehouse Blue/Green Deployment" -ForegroundColor Cyan
+          
+          # Verify deploy script exists
+          if (-not (Test-Path ".\deploy.ps1")) {
+            Write-Error "Deploy script not found at .\deploy.ps1"
+            exit 1
+          }
+          
+          # Verify publish directory exists
+          if (-not (Test-Path ".\_publish")) {
+            Write-Error "Publish directory not found at .\_publish"
+            exit 1
+          }
+          
+          # Check if publish directory has files
+          $publishFiles = Get-ChildItem ".\_publish" -File
+          if ($publishFiles.Count -eq 0) {
+            Write-Error "Publish directory is empty"
+            exit 1
+          }
+          
+          Write-Host "Found $($publishFiles.Count) files in publish directory" -ForegroundColor Green
+          
+          try {
+            .\deploy.ps1 -SourcePath ".\_publish"
+            Write-Host "✅ Deployment completed successfully" -ForegroundColor Green
+          } catch {
+            Write-Error "Deployment failed: $_"
+            Write-Host "Deploy script error details: $($_.Exception.Message)" -ForegroundColor Red
+            exit 1
+          }
+        id: deploy
+
+      - name: Switch Traffic
+        run: |
+          Write-Host "Switching traffic to inactive service..." -ForegroundColor Cyan
+          # Get the inactive service from deploy output
+          $inactiveService = $env:INACTIVE_SERVICE
+          if (-not $inactiveService) {
+            Write-Host "INACTIVE_SERVICE not set, determining from running services..." -ForegroundColor Yellow
+            $blueService = Get-Service -Name "iPalmsAccess.WarehouseService.Blue" -ErrorAction SilentlyContinue
+            $greenService = Get-Service -Name "iPalmsAccess.WarehouseService.Green" -ErrorAction SilentlyContinue
+            
+            if ($blueService -and $blueService.Status -eq "Running") {
+              $inactiveService = "Green"
+            } elseif ($greenService -and $greenService.Status -eq "Running") {
+              $inactiveService = "Blue"
+            } else {
+              $inactiveService = "Blue"  # Default fallback
+            }
+          }
+          
+          Write-Host "Switching traffic to: $inactiveService" -ForegroundColor Cyan
+          .\switch.ps1 -TargetService $inactiveService
+
+      - name: Health Check
+        run: |
+          Write-Host "Final health check through proxy" -ForegroundColor Yellow
+          
+          # Check through proxy port 5900
+          $proxyUrl = "http://localhost:5900"
+          $proxyHealthUrl = "$proxyUrl/api/warehouse/health"
+          $proxyReadinessUrl = "$proxyUrl/api/warehouse/health/readiness"
+          $proxyDetailedUrl = "$proxyUrl/api/warehouse/health/detailed"
+          
+          $healthPassed = $false
+          for ($i = 1; $i -le 8; $i++) {
+            try {
+              Write-Host "  Final health check attempt $i/8..." -ForegroundColor Cyan
+              
+              # Check readiness through proxy
+              try {
+                $readinessResponse = Invoke-WebRequest -Uri $proxyReadinessUrl -UseBasicParsing -TimeoutSec 5
+                if ($readinessResponse.StatusCode -eq 200) {
+                  $healthData = $readinessResponse.Content | ConvertFrom-Json
+                  Write-Host "Proxy readiness check passed - Status: $($healthData.Status)" -ForegroundColor Green
+                } else {
+                  Write-Host "Proxy readiness returned: $($readinessResponse.StatusCode)" -ForegroundColor Yellow
+                }
+              } catch {
+                Write-Host "Proxy readiness check failed: $_" -ForegroundColor Yellow
+              }
+              
+              # Check main health through proxy
+              $healthResponse = Invoke-WebRequest -Uri $proxyHealthUrl -UseBasicParsing -TimeoutSec 5
+              if ($healthResponse.StatusCode -eq 200) {
+                $healthData = $healthResponse.Content | ConvertFrom-Json
+                Write-Host "Proxy health check passed - Status: $($healthData.Status)" -ForegroundColor Green
+                $healthPassed = $true
+                break
+              }
+            } catch {
+              Write-Host "  Attempt $i failed: $_" -ForegroundColor Red
+            }
+            Start-Sleep -Seconds 3
+          }
+          
+          if (-not $healthPassed) {
+            Write-Error "Warehouse proxy health check failed"
+          }
+          
+          # Get detailed health info
+          try {
+            $detailedResponse = Invoke-WebRequest -Uri $proxyDetailedUrl -UseBasicParsing -TimeoutSec 5
+            $detailedData = $detailedResponse.Content | ConvertFrom-Json
+            Write-Host "Service Details:" -ForegroundColor Cyan
+            Write-Host "  Version: $($detailedData.Version)" -ForegroundColor White
+            Write-Host "  Environment: $($detailedData.Environment)" -ForegroundColor White
+            Write-Host "  Uptime: $($detailedData.Process.Uptime)" -ForegroundColor White
+            Write-Host "  Process ID: $($detailedData.ProcessId)" -ForegroundColor White
+          } catch {
+            Write-Host "Could not get detailed health info" -ForegroundColor Yellow
+          }
+
+      - name: Deployment Summary
+        run: |
+          Write-Host "Warehouse Blue/Green Deployment Completed!" -ForegroundColor Green
+          Write-Host "New active service: $env:INACTIVE_SERVICE" -ForegroundColor Green
+          Write-Host "Warehouse available at: http://localhost:5900" -ForegroundColor Green
+          Write-Host "Zero downtime deployment successful!" -ForegroundColor Green

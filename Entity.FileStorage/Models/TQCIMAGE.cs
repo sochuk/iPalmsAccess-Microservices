@@ -1,0 +1,17 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace iPalmsAccess.Entity.FileStorage.Models
+{
+    public partial class TQCIMAGE
+    {
+        public string ID { get; set; }
+        public string QCTYPEID { get; set; }
+        public byte SEQ { get; set; }
+        public double? LONGITUDE { get; set; }
+        public double? LATITUDE { get; set; }
+        public string BASE64 { get; set; }
+        public DateTime? UPLOADED { get; set; }
+    }
+}

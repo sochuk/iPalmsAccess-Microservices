@@ -1,0 +1,6 @@
+@iPalmsAccess.DashboardService_HostAddress = http://localhost:5167
+
+GET {{iPalmsAccess.DashboardService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

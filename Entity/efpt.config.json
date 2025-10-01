@@ -1,0 +1,1246 @@
+﻿{
+   "CodeGenerationMode": 2,
+   "ContextClassName": "PMSContext",
+   "ContextNamespace": null,
+   "FilterSchemas": false,
+   "IncludeConnectionString": false,
+   "ModelNamespace": null,
+   "OutputContextPath": "ContextX",
+   "OutputPath": "ModelsX",
+   "PreserveCasingWithRegex": true,
+   "ProjectRootNamespace": "iPalmsAccess.Entity",
+   "Schemas": null,
+   "SelectedHandlebarsLanguage": 0,
+   "SelectedToBeGenerated": 0,
+   "T4TemplatePath": null,
+  "Tables": [
+    {
+      "Name": "[dbo].[MABSENCEREASON]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MABSENTTYPE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MACCOUNT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MACCOUNTTYPE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MACTIVITY]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MACTIVITYACCOUNT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MACTIVITYDETAIL]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MACTIVITYMAP]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MACTIVITYRATE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MATTENDANCEGROUP]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MATTENDANCEGROUPITEM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MATTMACHINE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MBANK]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MBLOCK]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MBLOCKHIST]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MCARD]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MCODE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MCOMPANY]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MCONFIG]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MCONTRACT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MCOSTELEMENT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MCOSTOBJECT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MCURRENCY]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MDATE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MDEPARTMENT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MDIVISI]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MDOCSTATUS]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MDOWNLOADTYPE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MEMPLOYEE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MEMPLOYEEBANK]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MEMPLOYEEDEL]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MEMPLOYEEFACE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MEMPLOYEEFAMILY]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MEMPLOYEEFILE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MEMPLOYEEHISTORY]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MEMPLOYEEPINRANGE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MEMPLOYEETYPE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MEQUIPMENT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MHARVESTTYPE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MICRAPP]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MITVENDOR]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MJAMSOSTEK]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MJOURNALTYPE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MLEAVETYPE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MMATERIAL]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MMECHANIC]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MMENU]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MMENUACCESS]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MMILL]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MMONTH]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MORGANIZATION]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MORGANIZATION_POLYGON]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MPAYMENTSCHEME]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MPAYROLLACCOUNT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MPAYTERM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MPENALTY]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MPENALTYTYPE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MPERIOD]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MPOSITION]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MPOSITIONDETAIL]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MPOSITIONGROUP]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MPREMIMUAT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MPREMIMUATBLOCK]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MPREMIOPERATOR]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MPREMIPANEN]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MPREMIPANENBLOCK]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MPREMIPRUNNING]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MPREMIPRUNNINGBLOCK]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MPREMIRUNNINGACCOUNT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MPREMIRUNNINGACCOUNTID]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MPREMISYSTEM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MPRODUCT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MQLYCAT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MRANGE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MROLEFORM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MROLEUSER]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MRUNNINGACCOUNT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MRUNNINGACCOUNTTYPE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MRUNNUMBER]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MSALARYTYPE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MSCHEDULEEMPLOYEE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MSTATUS]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MSTORELOCATION]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MTAXCODE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MTPH]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MUNIT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MUNITDBSERVER]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MUNITPLASMA]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MUOM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MUPKEEPTYPE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MUSERMASTER]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MVEHICLE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[MVEHICLETYPE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[RPOS]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[RPOSGROUP]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[SAPBUDGET]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[SAPGI]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[SAPGIITEM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[SAPGISETTLE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[SAPGISETTLEITEM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[SAPGR]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[SAPGREQUEST]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[SAPGREQUESTITEM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[SAPGRETURN]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[SAPGRETURNITEM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[SAPGRITEM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[SAPGRSETTLE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[SAPGRSETTLEITEM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[SAPPARAM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[SAPPAYROLLACCOUNT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[SAPPAYROLLCOSTCTR]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[SAPPAYROLLMAP]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[SAPPOSTING]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[SAPSTOCKOPNAME]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[SAPSTOCKOPNAMEITEM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[SAPUNIT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[SAPUPKEEPRESULT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TACCOUNTHISTORY]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TACTIVITYMATERIALMAP]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TAPPROVAL]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TASISTENSI]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TASISTENSIEMPLOYEE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TATTENDANCE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TATTENDANCELOG]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TATTENDANCEMOBILE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TATTENDANCEPROBLEM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TATTENDANCEPROBLEMEMPLOYEE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TATTENDANCESPL]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TATTENDANCETRX]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TCALENDAR]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TCAPPINGEMP]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TCLOSEYEAR]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TCOGS]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TCONTRACT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TCONTRACTITEM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TCONTRACTPROPOSAL]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TCONTRACTPROPOSALBLOCK]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TCONTRACTPROPOSALDETAIL]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TCONTRACTPROPOSALFILE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TCONTRACTPROPOSALITEM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TCONTRACTPROPOSALVENDOR]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TCROSSBLOCK]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TCROSSBLOCKCOMMENT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TDOKET]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TDOWNLOADHISTORY]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TEMPLOYEECHANGE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TEMPLOYEEREGISTRATION]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TEMPLOYEEREGISTRATIONFAMILY]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TEMPLOYEEREGISTRATIONFILE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TEQUIPTIMESHEET]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TEQUIPTIMESHEETACTIVITY]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TEQUIPTIMESHEETEMPLOYEE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TEQUIPTIMESHEETMATERIAL]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TFINDING]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TFINDINGACTIVITY]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TFINDINGHISTORY]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TGERDANRESULT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TGI]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TGIITEM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TGM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TGMITEM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TGR]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TGRITEM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[THARVEST]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[THARVESTBASE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[THARVESTBLOCK]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[THARVESTBLOCKQLY]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[THARVESTBLOCKRESULT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[THARVESTCOLLECT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[THARVESTDOKET]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[THARVESTEMPLOYEE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[THARVESTEXTRA]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[THARVESTFINE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[THARVESTPLAN]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[THARVESTPLANBLOCK]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[THARVESTPLANEMPLOYEE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[THARVESTPLANEMPLOYEECALC]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[THARVESTRESULT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[THARVESTRESULT1]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[THARVESTROT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[THARVESTWFDAYVALIDATION]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[THARVESTWFLEBIHBASIS]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[THARVESTWFLEBIHBASISDETAIL]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[THARVESTWFMAXBRONDOL]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[THARVESTWFMAXBRONDOLDETAIL]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TICR]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TICRAPP]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TINCBETAH]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TINCBETAHPERIOD]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TINCMANDORPERIOD]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TINCMANDORPERIODPOS]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TIPD]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TIPDDETAIL]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TITEMAILREQUEST]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TITINVOICE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TITINVOICEDETAIL]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TITIOM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TJOURNAL]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TJOURNALITEM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TKARTUTIMBANG]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TLEAVE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TLEAVEBALANCE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TLEAVEPERIOD]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TLOADING]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TLOADINGASIS]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TLOADINGBASE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TLOADINGBLOCK]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TLOADINGBLOCKRESULT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TLOADINGCOLLECT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TLOADINGDRIVER]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TLOADINGEMPLOYEE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TLOADINGRESULT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TLOADINGROT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TLOANEMP]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TLOANEMPTENOR]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TMANDORFINE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TMILLGRADING]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TOPERATINGRESULT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TOVERTIME]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TPAF]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TPAYMENT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TPAYMENTATTR]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TPAYMENTATTREMP]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TPAYMENTDETAIL]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TPAYMENTDETAILTRX]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TPAYMENTITEM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TPAYMENTSCHEME]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TPAYMENTTAX]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TPAYMENTWFADJUSTHK]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TPAYMENTWFADJUSTHKBLOCK]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TPAYMENTWFADJUSTHKDETAIL]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TPREMICHECKER]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TPREMIMANDOR]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TPREMIMANDOR1]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TPREMINONPANEN]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TPROCESSDAILY]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TPROCESSDAILYRESULT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TPRUNNING]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TPRUNNINGBLOCK]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TPRUNNINGCOLLECT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TPRUNNINGEMPLOYEE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TPRUNNINGFINE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TPRUNNINGPAYMENT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TPRUNNINGPAYMENTBLOCK]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TRKH]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TRKHACTIVITY]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TRKHACTIVITYBLOCK]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TRKHACTIVITYMATERIAL]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TRKHACTUAL]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TRKHDETAIL]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TRKHESTPANEN]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TRKHHASILKERJA]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TRKHHERBISIDA]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TRKHMATERIAL]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TRKHSOURCE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TRKHTAKSASI]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TRUNNINGACCOUNT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TRUNNINGACCOUNTBLOCK]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TSALARYITEM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TSALARYTYPEMAP]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TSENSUS]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TSENSUSDETAIL]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TSERVICECONFIRM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TSERVICECONFIRMEMPLOYEE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TSERVICECONFIRMITEM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TSERVICEREQUEST]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TSERVICEREQUESTITEM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TSPB]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TSPBDETAIL]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TSPBDOKET]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TSPBTKBM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TSPEKSI]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TSPEKSITPH]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TSTOCK]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TSTOCKADJUST]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TSTOCKMOVEMENT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TSURATPERINGATAN]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TTAKSASI]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TTAKSASIDETAIL]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TTRACKINGLOG]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TTRANMILL]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TTRANMILLITM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TTRAVEL]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TUPKEEP]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TUPKEEPBLOCK]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TUPKEEPCALC]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TUPKEEPEMPLOYEE]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TUPKEEPGI]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TUPKEEPMATERIAL]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TUPKEEPVENDOR]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TUPKEEPVENDORBLOCK]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TVEHICLEINOUT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TVEHORDER]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TVEHORDERCONFIRM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TVEHORDERITEM]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[TWBTRAN]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[WebSession]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[WFDOCUMENT]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[WFDOCUMENTBAFDETAIL]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[WFDOCUMENTPREMINONPANEN]",
+      "ObjectType": 0
+    },
+    {
+      "Name": "[dbo].[WFDOCUMENTVIEW]",
+      "ObjectType": 0
+    }
+  ],
+   "UiHint": null,
+   "UncountableWords": null,
+   "UseAsyncStoredProcedureCalls": true,
+   "UseBoolPropertiesWithoutDefaultSql": false,
+   "UseDatabaseNames": true,
+   "UseDateOnlyTimeOnly": false,
+   "UseDbContextSplitting": true,
+   "UseDecimalDataAnnotationForSprocResult": true,
+   "UseFluentApiOnly": true,
+   "UseHandleBars": false,
+   "UseHierarchyId": false,
+   "UseInflector": false,
+   "UseLegacyPluralizer": false,
+   "UseManyToManyEntity": false,
+   "UseNoDefaultConstructor": true,
+   "UseNoNavigations": false,
+   "UseNoObjectFilter": false,
+   "UseNodaTime": false,
+   "UseNullableReferences": false,
+   "UsePrefixNavigationNaming": false,
+   "UseSchemaFolders": false,
+   "UseSchemaNamespaces": false,
+   "UseSpatial": false,
+   "UseT4": false
+}

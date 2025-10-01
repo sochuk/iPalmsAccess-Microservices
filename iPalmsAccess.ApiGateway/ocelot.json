@@ -1,0 +1,699 @@
+{
+  "Routes": [
+    {
+      "__note" : "======AUTH SERVICE======",
+      "DownstreamScheme": "http",
+      "SwaggerKey": "auth",
+      "DownstreamPathTemplate": "/api/auth/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 5100
+        }
+      ],
+      "UpstreamPathTemplate": "/api/auth/{everything}",
+      "UpstreamHttpMethod": [
+        "GET",
+        "POST",
+        "PUT",
+        "DELETE",
+        "OPTIONS"
+      ]
+    },
+    {
+      "DownstreamScheme": "http",
+      "SwaggerKey": "auth",
+      "DownstreamPathTemplate": "/api/auth/health/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 5100
+        }
+      ],
+      "UpstreamPathTemplate": "/api/auth/health/{everything}",
+      "UpstreamHttpMethod": [
+        "GET"
+      ],
+      "__note": "======AUTH SERVICE======"
+    },
+    {
+      "__note" : "======MILL RECEIVING SERVICE======",
+      "DownstreamScheme": "http",
+      "SwaggerKey": "millreceiving",
+      "DownstreamPathTemplate": "/api/millreceiving/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 5200
+        }
+      ],
+      "UpstreamPathTemplate": "/api/millreceiving/{everything}",
+      "UpstreamHttpMethod": [
+        "GET",
+        "POST",
+        "PUT",
+        "DELETE",
+        "OPTIONS"
+      ]
+    },
+    {
+      "DownstreamScheme": "http",
+      "SwaggerKey": "millreceiving",
+      "DownstreamPathTemplate": "/api/millreceiving/health/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 5200
+        }
+      ],
+      "UpstreamPathTemplate": "/api/millreceiving/health/{everything}",
+      "UpstreamHttpMethod": [
+        "GET"
+      ],
+      "__note": "======MILL RECEIVING SERVICE======"
+    },
+    {
+      "__note" : "======MILL PROCESSING SERVICE======",
+      "DownstreamScheme": "http",
+      "SwaggerKey": "millprocessing",
+      "DownstreamPathTemplate": "/api/millprocessing/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 5300
+        }
+      ],
+      "UpstreamPathTemplate": "/api/millprocessing/{everything}",
+      "UpstreamHttpMethod": [
+        "GET",
+        "POST",
+        "PUT",
+        "DELETE",
+        "OPTIONS"
+      ]
+    },
+    {
+      "DownstreamScheme": "http",
+      "SwaggerKey": "millprocessing",
+      "DownstreamPathTemplate": "/api/millprocessing/health/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 5300
+        }
+      ],
+      "UpstreamPathTemplate": "/api/millprocessing/health/{everything}",
+      "UpstreamHttpMethod": [
+        "GET"
+      ],
+      "__note": "======MILL PROCESSING SERVICE======"
+    },
+    {
+      "__note" : "======MILL PRODUCTION SERVICE======",
+      "DownstreamScheme": "http",
+      "SwaggerKey": "millproduction",
+      "DownstreamPathTemplate": "/api/millproduction/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 5400
+        }
+      ],
+      "UpstreamPathTemplate": "/api/millproduction/{everything}",
+      "UpstreamHttpMethod": [
+        "GET",
+        "POST",
+        "PUT",
+        "DELETE",
+        "OPTIONS"
+      ]
+    },
+    {
+      "DownstreamScheme": "http",
+      "SwaggerKey": "millproduction",
+      "DownstreamPathTemplate": "/api/millproduction/health/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 5400
+        }
+      ],
+      "UpstreamPathTemplate": "/api/millproduction/health/{everything}",
+      "UpstreamHttpMethod": [
+        "GET"
+      ],
+      "__note": "======MILL PRODUCTION SERVICE======"
+    },
+    {
+      "__note" : "======MILL QC SERVICE======",
+      "DownstreamScheme": "http",
+      "SwaggerKey": "millqc",
+      "DownstreamPathTemplate": "/api/millqc/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 5500
+        }
+      ],
+      "UpstreamPathTemplate": "/api/millqc/{everything}",
+      "UpstreamHttpMethod": [
+        "GET",
+        "POST",
+        "PUT",
+        "DELETE",
+        "OPTIONS"
+      ]
+    },
+    {
+      "DownstreamScheme": "http",
+      "SwaggerKey": "millqc",
+      "DownstreamPathTemplate": "/api/millqc/health/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 5500
+        }
+      ],
+      "UpstreamPathTemplate": "/api/millqc/health/{everything}",
+      "UpstreamHttpMethod": [
+        "GET"
+      ],
+      "__note": "======MILL QC SERVICE======"
+    },
+    {
+      "__note" : "======EST OPERATION SERVICE======",
+      "DownstreamScheme": "http",
+      "SwaggerKey": "estoperation",
+      "DownstreamPathTemplate": "/api/estoperation/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 5600
+        }
+      ],
+      "UpstreamPathTemplate": "/api/estoperation/{everything}",
+      "UpstreamHttpMethod": [
+        "GET",
+        "POST",
+        "PUT",
+        "DELETE",
+        "OPTIONS"
+      ]
+    },
+    {
+      "DownstreamScheme": "http",
+      "SwaggerKey": "estoperation",
+      "DownstreamPathTemplate": "/api/estoperation/health/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 5600
+        }
+      ],
+      "UpstreamPathTemplate": "/api/estoperation/health/{everything}",
+      "UpstreamHttpMethod": [
+        "GET"
+      ],
+      "__note": "======EST OPERATION SERVICE======"
+    },
+    {
+      "__note" : "======PAYROLL SERVICE======",
+      "DownstreamScheme": "http",
+      "SwaggerKey": "payroll",
+      "DownstreamPathTemplate": "/api/payroll/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 5700
+        }
+      ],
+      "UpstreamPathTemplate": "/api/payroll/{everything}",
+      "UpstreamHttpMethod": [
+        "GET",
+        "POST",
+        "PUT",
+        "DELETE",
+        "OPTIONS"
+      ]
+    },
+    {
+      "DownstreamScheme": "http",
+      "SwaggerKey": "payroll",
+      "DownstreamPathTemplate": "/api/payroll/health/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 5700
+        }
+      ],
+      "UpstreamPathTemplate": "/api/payroll/health/{everything}",
+      "UpstreamHttpMethod": [
+        "GET"
+      ],
+      "__note": "======PAYROLL SERVICE======"
+    },
+    {
+      "__note" : "======ATTENDANCE SERVICE======",
+      "DownstreamScheme": "http",
+      "SwaggerKey": "attendance",
+      "DownstreamPathTemplate": "/api/attendance/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 5800
+        }
+      ],
+      "UpstreamPathTemplate": "/api/attendance/{everything}",
+      "UpstreamHttpMethod": [
+        "GET",
+        "POST",
+        "PUT",
+        "DELETE",
+        "OPTIONS"
+      ]
+    },
+    {
+      "DownstreamScheme": "http",
+      "SwaggerKey": "attendance",
+      "DownstreamPathTemplate": "/api/attendance/health/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 5800
+        }
+      ],
+      "UpstreamPathTemplate": "/api/attendance/health/{everything}",
+      "UpstreamHttpMethod": [
+        "GET"
+      ],
+      "__note": "======ATTENDANCE SERVICE======"
+    },
+    {
+      "__note" : "======WAREHOUSE SERVICE======",
+      "DownstreamScheme": "http",
+      "SwaggerKey": "warehouse",
+      "DownstreamPathTemplate": "/api/warehouse/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 5900
+        }
+      ],
+      "UpstreamPathTemplate": "/api/warehouse/{everything}",
+      "UpstreamHttpMethod": [
+        "GET",
+        "POST",
+        "PUT",
+        "DELETE",
+        "OPTIONS"
+      ]
+    },
+    {
+      "DownstreamScheme": "http",
+      "SwaggerKey": "warehouse",
+      "DownstreamPathTemplate": "/api/warehouse/health/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 5900
+        }
+      ],
+      "UpstreamPathTemplate": "/api/warehouse/health/{everything}",
+      "UpstreamHttpMethod": [
+        "GET"
+      ],
+      "__note": "======WAREHOUSE SERVICE======"
+    },
+    {
+      "__note" : "======WORKSHOP SERVICE======",
+      "DownstreamScheme": "http",
+      "SwaggerKey": "workshop",
+      "DownstreamPathTemplate": "/api/workshop/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 6000
+        }
+      ],
+      "UpstreamPathTemplate": "/api/workshop/{everything}",
+      "UpstreamHttpMethod": [
+        "GET",
+        "POST",
+        "PUT",
+        "DELETE",
+        "OPTIONS"
+      ]
+    },
+    {
+      "DownstreamScheme": "http",
+      "SwaggerKey": "workshop",
+      "DownstreamPathTemplate": "/api/workshop/health/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 6000
+        }
+      ],
+      "UpstreamPathTemplate": "/api/workshop/health/{everything}",
+      "UpstreamHttpMethod": [
+        "GET"
+      ],
+      "__note": "======WORKSHOP SERVICE======"
+    },
+    {
+      "__note" : "======LEDGER SERVICE======",
+      "DownstreamScheme": "http",
+      "SwaggerKey": "ledger",
+      "DownstreamPathTemplate": "/api/ledger/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 6100
+        }
+      ],
+      "UpstreamPathTemplate": "/api/ledger/{everything}",
+      "UpstreamHttpMethod": [
+        "GET",
+        "POST",
+        "PUT",
+        "DELETE",
+        "OPTIONS"
+      ]
+    },
+    {
+      "DownstreamScheme": "http",
+      "SwaggerKey": "ledger",
+      "DownstreamPathTemplate": "/api/ledger/health/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 6100
+        }
+      ],
+      "UpstreamPathTemplate": "/api/ledger/health/{everything}",
+      "UpstreamHttpMethod": [
+        "GET"
+      ],
+      "__note": "======LEDGER SERVICE======"
+    },
+    {
+      "__note" : "======DASHBOARD SERVICE======",
+      "DownstreamScheme": "http",
+      "SwaggerKey": "dashboard",
+      "DownstreamPathTemplate": "/api/dashboard/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 6200
+        }
+      ],
+      "UpstreamPathTemplate": "/api/dashboard/{everything}",
+      "UpstreamHttpMethod": [
+        "GET",
+        "POST",
+        "PUT",
+        "DELETE",
+        "OPTIONS"
+      ]
+    },
+    {
+      "DownstreamScheme": "http",
+      "SwaggerKey": "dashboard",
+      "DownstreamPathTemplate": "/api/dashboard/health/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 6200
+        }
+      ],
+      "UpstreamPathTemplate": "/api/dashboard/health/{everything}",
+      "UpstreamHttpMethod": [
+        "GET"
+      ],
+      "__note": "======DASHBOARD SERVICE======"
+    },
+    {
+      "__note" : "======LEGACY SERVICE======",
+      "DownstreamScheme": "http",
+      "SwaggerKey": "legacy",
+      "DownstreamPathTemplate": "/api/legacy/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 6300
+        }
+      ],
+      "UpstreamPathTemplate": "/api/legacy/{everything}",
+      "UpstreamHttpMethod": [
+        "GET",
+        "POST",
+        "PUT",
+        "DELETE",
+        "OPTIONS"
+      ]
+    },
+    {
+      "DownstreamScheme": "http",
+      "SwaggerKey": "legacy",
+      "DownstreamPathTemplate": "/api/legacy/health/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 6300
+        }
+      ],
+      "UpstreamPathTemplate": "/api/legacy/health/{everything}",
+      "UpstreamHttpMethod": [
+        "GET"
+      ],
+      "__note": "======LEGACY SERVICE======"
+    },
+    {
+      "__note" : "======LEGACY2 SERVICE======",
+      "DownstreamScheme": "http",
+      "SwaggerKey": "legacy2",
+      "DownstreamPathTemplate": "/api/legacy2/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 6400
+        }
+      ],
+      "UpstreamPathTemplate": "/api/legacy2/{everything}",
+      "UpstreamHttpMethod": [
+        "GET",
+        "POST",
+        "PUT",
+        "DELETE",
+        "OPTIONS"
+      ]
+    },
+    {
+      "DownstreamScheme": "http",
+      "SwaggerKey": "legacy2",
+      "DownstreamPathTemplate": "/api/legacy2/health/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 6400
+        }
+      ],
+      "UpstreamPathTemplate": "/api/legacy2/health/{everything}",
+      "UpstreamHttpMethod": [
+        "GET"
+      ],
+      "__note": "======LEGACY2 SERVICE======"
+    },
+    {
+      "__note" : "======MASTER DATA SERVICE======",
+      "DownstreamScheme": "http",
+      "SwaggerKey": "masterdata",
+      "DownstreamPathTemplate": "/api/masterdata/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 6500
+        }
+      ],
+      "UpstreamPathTemplate": "/api/masterdata/{everything}",
+      "UpstreamHttpMethod": [
+        "GET",
+        "POST",
+        "PUT",
+        "DELETE",
+        "OPTIONS"
+      ]
+    },
+    {
+      "DownstreamScheme": "http",
+      "SwaggerKey": "masterdata",
+      "DownstreamPathTemplate": "/api/masterdata/health/{everything}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.99.14.89",
+          "Port": 6500
+        }
+      ],
+      "UpstreamPathTemplate": "/api/masterdata/health/{everything}",
+      "UpstreamHttpMethod": [
+        "GET"
+      ],
+      "__note": "======MASTER DATA SERVICE======"
+    }
+  ],
+  "SwaggerEndPoints": [
+    {
+      "Key": "auth",
+      "Config": [
+        {
+          "Name": "Auth Service API",
+          "Version": "v1",
+          "Url": "http://10.99.14.89:5100/swagger/v1/swagger.json"
+        }
+      ]
+    },
+    {
+      "Key": "millreceiving",
+      "Config": [
+        {
+          "Name": "MillReceiving Service API",
+          "Version": "v1",
+          "Url": "http://10.99.14.89:5200/swagger/v1/swagger.json"
+        }
+      ]
+    },
+    {
+      "Key": "millprocessing",
+      "Config": [
+        {
+          "Name": "MillProcessing Service API",
+          "Version": "v1",
+          "Url": "http://10.99.14.89:5300/swagger/v1/swagger.json"
+        }
+      ]
+    },
+    {
+      "Key": "millproduction",
+      "Config": [
+        {
+          "Name": "MillProduction Service API",
+          "Version": "v1",
+          "Url": "http://10.99.14.89:5400/swagger/v1/swagger.json"
+        }
+      ]
+    },
+    {
+      "Key": "millqc",
+      "Config": [
+        {
+          "Name": "MillQC Service API",
+          "Version": "v1",
+          "Url": "http://10.99.14.89:5500/swagger/v1/swagger.json"
+        }
+      ]
+    },
+    {
+      "Key": "estoperation",
+      "Config": [
+        {
+          "Name": "EstOperation Service API",
+          "Version": "v1",
+          "Url": "http://10.99.14.89:5600/swagger/v1/swagger.json"
+        }
+      ]
+    },
+    {
+      "Key": "payroll",
+      "Config": [
+        {
+          "Name": "Payroll Service API",
+          "Version": "v1",
+          "Url": "http://10.99.14.89:5700/swagger/docs/v1"
+        }
+      ]
+    },
+    {
+      "Key": "attendance",
+      "Config": [
+        {
+          "Name": "Attendance Service API",
+          "Version": "v1",
+          "Url": "http://10.99.14.89:5800/swagger/v1/swagger.json"
+        }
+      ]
+    },
+    {
+      "Key": "warehouse",
+      "Config": [
+        {
+          "Name": "Warehouse Service API",
+          "Version": "v1",
+          "Url": "http://10.99.14.89:5900/swagger/v1/swagger.json"
+        }
+      ]
+    },
+    {
+      "Key": "workshop",
+      "Config": [
+        {
+          "Name": "Workshop Service API",
+          "Version": "v1",
+          "Url": "http://10.99.14.89:6000/swagger/v1/swagger.json"
+        }
+      ]
+    },
+    {
+      "Key": "ledger",
+      "Config": [
+        {
+          "Name": "Ledger Service API",
+          "Version": "v1",
+          "Url": "http://10.99.14.89:6100/swagger/v1/swagger.json"
+        }
+      ]
+    },
+    {
+      "Key": "dashboard",
+      "Config": [
+        {
+          "Name": "Dashboard Service API",
+          "Version": "v1",
+          "Url": "http://10.99.14.89:6200/swagger/v1/swagger.json"
+        }
+      ]
+    },
+    {
+      "Key": "legacy",
+      "Config": [
+        {
+          "Name": "Legacy Service API",
+          "Version": "v1",
+          "Url": "http://10.99.14.89:6300/swagger/v1/swagger.json"
+        }
+      ]
+    },
+    {
+      "Key": "legacy2",
+      "Config": [
+        {
+          "Name": "Legacy2 Service API",
+          "Version": "v1",
+          "Url": "http://10.99.14.89:6400/swagger/docs/v1"
+        }
+      ]
+    },
+    {
+      "Key": "masterdata",
+      "Config": [
+        {
+          "Name": "MasterData Service API",
+          "Version": "v1",
+          "Url": "http://10.99.14.89:6500/swagger/v1/swagger.json"
+        }
+      ]
+    }
+  ],
+  "GlobalConfiguration": {
+    "BaseUrl": "http://10.99.14.89:5000"
+  }
+}
